@@ -16,7 +16,7 @@ Dans cet exemple, nous avons une hiérarchie de formes géométriques (le graphe
 '''1. Les Interfaces'''
 L'interface Visiteur déclare une méthode de visite pour chaque type d'élément concret, et l'interface de l'Élément déclare la méthode qui accepte le visiteur.
 
-<syntaxhighlight lang="java">
+<source lang="java">
 public interface Visitor {
     String visitDot(Dot dot);
     String visitCircle(Circle circle);
@@ -25,12 +25,12 @@ public interface Visitor {
 public interface Shape {
     String accept(Visitor visitor);
 }
-</syntaxhighlight>
+</source>
 
 '''2. Les Éléments Concrets'''
 Chaque forme concrète implémente la méthode <code>accept</code>. C'est ici que le "Double Dispatch" se produit : l'objet appelle la méthode spécifique du visiteur correspondant à sa propre classe.
 
-<syntaxhighlight lang="java">
+<source lang="java">
 public class Dot implements Shape {
     // ... attributs et constructeur ...
     @Override
@@ -46,12 +46,12 @@ public class Circle implements Shape {
         return visitor.visitCircle(this); // Le cercle se désigne lui-même
     }
 }
-</syntaxhighlight>
+</source>
 
 '''3. Le Visiteur Concret'''
 C'est ici que réside la logique de l'export XML.
 
-<syntaxhighlight lang="java">
+<source lang="java">
 public class XMLExportVisitor implements Visitor {
     @Override
     public String visitDot(Dot d) {
@@ -63,12 +63,12 @@ public class XMLExportVisitor implements Visitor {
         return "<circle><radius>" + c.getRadius() + "</radius></circle>";
     }
 }
-</syntaxhighlight>
+</source>
 
 '''4. Code Client'''
 Le client assemble les briques.
 
-<syntaxhighlight lang="java">
+<source lang="java">
 public class Application {
     public static void main(String[] args) {
         Dot dot = new Dot(1, 10, 55);
@@ -81,7 +81,7 @@ public class Application {
         System.out.println(circle.accept(exportVisitor));
     }
 }
-</syntaxhighlight>
+</source>
 
 == Problème ==
 Ce patron est particulièrement utile lorsque des classes sont reliées en [[Graphe (structure de données)|graphe]].
@@ -91,7 +91,7 @@ Par exemple, au moment d'une exportation en [[XML]], le programme va chercher à
 # Ce code d’export est vu comme un intrus sémantiquement, puisqu'il n’a rien à voir avec la nature de l'objet créé.
 
 == Solutions possibles ==
-Le patron de conception visiteur résout ce problème en utilisant la technique de la **double répartition** (''double dispatch''), qui aide à lancer la bonne méthode sans s’encombrer de blocs conditionnels.
+Le patron de conception visiteur résout ce problème en utilisant la technique de la '''double répartition''' (''double dispatch''), qui aide à lancer la bonne méthode sans s’encombrer de blocs conditionnels.
 
 Plutôt que de laisser le client choisir la version de la méthode à appeler, la décision est déléguée aux objets passés en paramètre au visiteur :
 * Comme les objets connaissent leur propre classe, ils sont plus à même de choisir la méthode adaptée au visiteur.
